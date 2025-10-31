@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
 import type { PersonalInformation } from '~/models/personal-information';
+import { m } from '~/i18n/messages';
 import { PERSONAL_INFORMATION_FIELDS, PersonalInformationSchema } from '~/models/personal-information';
 
 const emit = defineEmits<{ close: [boolean] }>();
@@ -22,7 +23,7 @@ async function onSubmit(event: FormSubmitEvent<PersonalInformation>) {
 
 <template>
   <ModalsBaseModal
-    title="Add Personal Information"
+    :title="m['personal_information_modal.title']()"
     icon="lucide:user"
     @close="emit('close', true)"
   >
@@ -72,14 +73,14 @@ async function onSubmit(event: FormSubmitEvent<PersonalInformation>) {
 
       <div class="flex gap-3 mt-5 w-full justify-end">
         <UButton
-          label="Cancel"
+          :label="m['forms.cancel']()"
           variant="outline"
           @click="emit('close', true)"
         />
 
         <UButton
           type="submit"
-          label="Submit"
+          :label="m['forms.submit']()"
           color="primary"
         />
       </div>

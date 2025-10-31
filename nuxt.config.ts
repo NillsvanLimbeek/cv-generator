@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -14,6 +15,10 @@ export default defineNuxtConfig({
   vite: {
     plugins: [
       tailwindcss(),
+      paraglideVitePlugin({
+        project: './project.inlang',
+        outdir: './app/i18n/',
+      }),
     ],
   },
 });

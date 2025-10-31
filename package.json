@@ -3,11 +3,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
+    "build": "paraglide-js compile --project ./project.inlang --outdir ./app/i18n && nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "machine-translate": "inlang machine translate --project project.inlang"
   },
   "dependencies": {
     "@nuxt/image": "1.11.0",
@@ -23,6 +24,8 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^6.2.0",
-    "eslint": "^9.38.0"
+    "eslint": "^9.38.0",
+    "@inlang/paraglide-js": "2.4.0",
+    "@inlang/cli": "^3.0.0"
   }
 }
