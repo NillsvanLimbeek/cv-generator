@@ -1,0 +1,19 @@
+import { fileURLToPath } from 'node:url';
+import tailwindcss from '@tailwindcss/vite';
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+  modules: ['@nuxt/ui', '@nuxt/image', '@nuxt/test-utils'],
+  css: ['./app/assets/css/main.css'],
+  alias: {
+    constants: fileURLToPath(new URL('./app/contstants/', import.meta.url)),
+    models: fileURLToPath(new URL('./app/models/', import.meta.url)),
+  },
+  vite: {
+    plugins: [
+      tailwindcss(),
+    ],
+  },
+});
