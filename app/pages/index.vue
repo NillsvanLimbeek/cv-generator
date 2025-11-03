@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { CARDS_CONFIG } from '~/contstants/cards-config';
 
+// const { data, suspense } = useQuery({
+//   queryKey: ['personal-information'],
+//   queryFn: () => api.get('/personal-information'),
+// });
+//
+// onServerPrefetch(async () => {
+//   await suspense();
+// });
+
 const overlay = useOverlay();
 const cards = CARDS_CONFIG.map(config => ({
   component: config.cardComponent,

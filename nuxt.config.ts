@@ -6,11 +6,15 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxt/ui', '@nuxt/image', '@nuxt/test-utils'],
+  modules: ['@nuxt/ui', '@nuxt/image', '@nuxt/test-utils', '@nuxthub/core'],
   css: ['./app/assets/css/main.css'],
+  plugins: ['./app/plugins/vue-query.ts'],
   alias: {
     constants: fileURLToPath(new URL('./app/contstants/', import.meta.url)),
     models: fileURLToPath(new URL('./app/models/', import.meta.url)),
+  },
+  hub: {
+    database: true,
   },
   vite: {
     plugins: [
