@@ -8,7 +8,10 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxt/ui', '@nuxt/image', '@nuxt/test-utils', '@nuxthub/core'],
   css: ['./app/assets/css/main.css'],
-  plugins: ['./app/plugins/vue-query.ts'],
+  plugins: ['./app/plugins/vue-query.ts', './app/plugins/vue-query-devtools.ts'],
+  build: {
+    transpile: ['@tanstack/vue-query-devtools'],
+  },
   alias: {
     constants: fileURLToPath(new URL('./app/contstants/', import.meta.url)),
     models: fileURLToPath(new URL('./app/models/', import.meta.url)),

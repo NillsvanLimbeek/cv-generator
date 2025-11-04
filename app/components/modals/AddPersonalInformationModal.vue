@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
 import type { PersonalInformation } from '~/models/personal-information';
+import { PERSONAL_INFORMATION_FIELDS } from '~/contstants/personal-info';
 import { m } from '~/i18n/messages';
-import { PERSONAL_INFORMATION_FIELDS, PersonalInformationSchema } from '~/models/personal-information';
+import { PersonalInformationSchema } from '~/models/personal-information';
 
 const emit = defineEmits<{ close: [boolean] }>();
 
 const state = reactive<Partial<PersonalInformation>>({
-  fullName: undefined,
+  full_name: undefined,
   email: undefined,
   phone: undefined,
   location: undefined,
   summary: undefined,
-  linkedIn: undefined,
+  linked_in: undefined,
   github: undefined,
 });
 

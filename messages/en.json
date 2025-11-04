@@ -8,6 +8,10 @@
     "personal_card": "Personal Information",
     "technology_card": "Technologies"
   },
+  "cards": {
+    "add": "Add",
+    "edit": "Edit"
+  },
   "personal_information_modal": {
     "title": "Add personal information",
     "full_name": "Full name",

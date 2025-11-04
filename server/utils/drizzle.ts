@@ -7,7 +7,7 @@ export { and, eq, or, sql } from 'drizzle-orm';
 export const tables = schema;
 
 export function useDrizzle() {
-  return drizzle(hubDatabase(), { schema });
+  return drizzle(hubDatabase(), { schema, casing: 'snake_case' });
 }
 
 export type PersonalInformation = typeof schema.personalInformation.$inferSelect;

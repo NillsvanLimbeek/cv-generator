@@ -2,9 +2,11 @@
 interface Props {
   title: string;
   icon: string;
+  button?: string;
+  buttonIcon?: string;
 }
 
-defineProps<Props>();
+const { button = 'Add', buttonIcon = 'lucide:plus' } = defineProps<Props>();
 const emit = defineEmits<{ (event: 'click'): void }>();
 </script>
 
@@ -33,8 +35,8 @@ const emit = defineEmits<{ (event: 'click'): void }>();
         class="self-start"
         @click="emit('click')"
       >
-        <UIcon name="lucide:plus" />
-        Add
+        <UIcon :name="buttonIcon" />
+        {{ button }}
       </UButton>
     </div>
   </div>

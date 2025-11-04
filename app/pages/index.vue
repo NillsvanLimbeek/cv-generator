@@ -1,14 +1,16 @@
 <script setup lang="ts">
+import { useQuery } from '@tanstack/vue-query';
+import { VueQueryDevtools } from '@tanstack/vue-query-devtools';
 import { CARDS_CONFIG } from '~/contstants/cards-config';
 
-// const { data, suspense } = useQuery({
-//   queryKey: ['personal-information'],
-//   queryFn: () => api.get('/personal-information'),
-// });
-//
-// onServerPrefetch(async () => {
-//   await suspense();
-// });
+const { data: personalInformation, suspense } = useQuery({
+  queryKey: ['personal-information'],
+  queryFn: () => api.get('/personal-information'),
+});
+
+onServerPrefetch(async () => {
+  await suspense();
+});
 
 const overlay = useOverlay();
 const cards = CARDS_CONFIG.map(config => ({
@@ -25,10 +27,12 @@ const cards = CARDS_CONFIG.map(config => ({
         :is="card.component"
         v-for="(card, index) in cards"
         :key="index"
+        :personal-information="personalInformation"
         @[card.event]="card.modal.open()"
       />
     </aside>
 
     <h2>Preview</h2>
+    <VueQueryDevtools />
   </div>
 </template>

@@ -1,5 +1,5 @@
 export default eventHandler(async () => {
-  const todos = await useDrizzle().select().from(tables.personalInformation).all();
+  const todos = await useDrizzle().query.personalInformation.findFirst();
 
   return todos;
 });
