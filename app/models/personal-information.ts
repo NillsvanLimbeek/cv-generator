@@ -2,7 +2,7 @@ import * as z from 'zod';
 
 // TODO: translations
 export const PersonalInformationSchema = z.object({
-  id: z.string(),
+  id: z.number(),
   created_at: z.date(),
   updated_at: z.date(),
 
@@ -11,8 +11,8 @@ export const PersonalInformationSchema = z.object({
   phone: z.string({ error: 'Phone is required' }),
   location: z.string({ error: 'Location is required' }),
   summary: z.string({ error: 'Personal summary is required' }),
-  linked_in: z.string().optional(),
-  github: z.string().optional(),
+  linked_in: z.string().optional().nullable(),
+  github: z.string().optional().nullable(),
 });
 
 export const CreatePersonalInformationSchema = PersonalInformationSchema.omit({

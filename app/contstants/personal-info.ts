@@ -19,3 +19,11 @@ export const PERSONAL_INFORMATION_FIELDS = [
   { name: 'linked_in' as const, label: PERSONAL_TRANSLATIONS.linked_in, type: 'url' },
   { name: 'github' as const, label: PERSONAL_TRANSLATIONS.github, type: 'url' },
 ] as const;
+
+export const PERSONAL_INFORMATION_PREVIEW = [
+  { key: 'email' as keyof PersonalInformation, icon: 'lucide:mail', label: PERSONAL_TRANSLATIONS.email },
+  { key: 'phone' as keyof PersonalInformation, icon: 'lucide:phone', label: PERSONAL_TRANSLATIONS.phone },
+  { key: 'location' as keyof PersonalInformation, icon: 'lucide:map-pin', label: PERSONAL_TRANSLATIONS.location },
+  { key: 'linked_in' as keyof PersonalInformation, icon: 'lucide:linkedin', label: PERSONAL_TRANSLATIONS.linked_in },
+  { key: 'github' as keyof PersonalInformation, icon: 'lucide:github', label: PERSONAL_TRANSLATIONS.github },
+];

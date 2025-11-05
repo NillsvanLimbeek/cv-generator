@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { VueQueryDevtools } from '@tanstack/vue-query-devtools';
 import { CARDS_CONFIG } from '~/contstants/cards-config';
 import { getPersonalInformation } from '~/utils/api/personal-information.fetcher';
 
@@ -29,7 +28,6 @@ const cards = CARDS_CONFIG.map(config => ({
       />
     </aside>
 
-    <h2>Preview</h2>
-    <VueQueryDevtools />
+    <ResumePreview :personal-information="personalInformation" />
   </div>
 </template>

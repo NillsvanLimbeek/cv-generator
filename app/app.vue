@@ -11,5 +11,7 @@ import { LINKS } from './contstants/links';
     </UHeader>
 
     <NuxtPage />
+
+    <VueQueryDevtools />
   </UApp>
 </template>
