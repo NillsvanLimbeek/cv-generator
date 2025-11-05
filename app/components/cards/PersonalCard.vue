@@ -50,7 +50,7 @@ function transformUser(personalInformation: PersonalInformation): Record<string,
     @click="emit('add-personal-information')"
   >
     <div v-if="!personalInfo">
-      Nothing here...
+      <UEmpty title="Nothing here" />
     </div>
 
     <div

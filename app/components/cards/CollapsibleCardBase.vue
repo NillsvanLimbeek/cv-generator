@@ -11,7 +11,7 @@ const emit = defineEmits<{ (event: 'click'): void }>();
 </script>
 
 <template>
-  <div class="rounded-lg overflow-hidden bg-default ring ring-default divide-y divide-default mb-5 p-4">
+  <div class="relative rounded-lg overflow-hidden bg-default ring ring-default divide-y divide-default mb-5 p-4">
     <div class="flex w-full justify-between gap-10">
       <UCollapsible class="flex flex-col gap-2 w-full">
         <UButton
@@ -32,7 +32,7 @@ const emit = defineEmits<{ (event: 'click'): void }>();
       </UCollapsible>
 
       <UButton
-        class="self-start"
+        class="self-start absolute top-4 right-4"
         @click="emit('click')"
       >
         <UIcon :name="buttonIcon" />

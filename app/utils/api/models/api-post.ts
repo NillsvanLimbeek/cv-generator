@@ -1,5 +1,5 @@
 export interface ApiPostRequest {
-  '/personal-information': PersonalInformation;
+  '/personal-information': CreatePersonalInformation;
 }
 
 export interface ApiPostResponse {

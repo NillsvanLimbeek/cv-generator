@@ -1,23 +1,13 @@
 import type { FetchOptions } from 'ofetch';
-import type { ApiGetPathParams, ApiGetResponse } from './api/models/api-get';
-import type { ApiPostRequest, ApiPostResponse } from './api/models/api-post';
+import type { ApiGetPathParams, ApiGetResponse } from './models/api-get';
+import type { ApiPostRequest, ApiPostResponse } from './models/api-post';
+import type { ApiPutRequest, ApiPutResponse } from './models/api-put';
 import { ofetch } from 'ofetch';
+import { interpolateParams } from './interpolate-params';
 
 const baseApi = ofetch.create({
   baseURL: 'http://localhost:3000/api',
 });
-
-export function interpolateParams(route: string, params?: Record<string, string | number>): string {
-  if (!params)
-    return route;
-
-  let url = route;
-  Object.entries(params).forEach(([key, value]) => {
-    url = url.replace(`:${key}`, String(value));
-  });
-
-  return url;
-}
 
 async function get<T extends keyof ApiGetResponse>(
   route: T,
@@ -46,7 +36,22 @@ async function post<T extends keyof ApiPostRequest>(
   return res;
 }
 
+async function put<T extends keyof ApiPutRequest>(
+  route: T,
+  body: ApiPutRequest[T],
+  options?: FetchOptions,
+): Promise<ApiPutResponse[T]> {
+  const res = await baseApi(route, {
+    method: 'PUT',
+    body,
+    ...options,
+  });
+
+  return res;
+}
+
 export const api = {
   get,
   post,
+  put,
 };

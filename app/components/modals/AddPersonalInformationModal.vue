@@ -1,35 +1,64 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
-import type { PersonalInformation } from '~/models/personal-information';
+import type { CreatePersonalInformation, PersonalInformation } from '~/models/personal-information';
+import { useQueryClient } from '@tanstack/vue-query';
 import { PERSONAL_INFORMATION_FIELDS } from '~/contstants/personal-info';
 import { m } from '~/i18n/messages';
-import { PersonalInformationSchema } from '~/models/personal-information';
+import { CreatePersonalInformationSchema } from '~/models/personal-information';
+import { addPersonalInformation, getPersonalInformation, updatePersonalInformation } from '~/utils/api/personal-information.fetcher';
 
 const emit = defineEmits<{ close: [boolean] }>();
 
+const queryClient = useQueryClient();
+const { data } = getPersonalInformation();
+const { mutate: addPersonalInfo } = addPersonalInformation();
+const { mutate: updatePersonalInfo } = updatePersonalInformation();
+
 const state = reactive<Partial<PersonalInformation>>({
-  full_name: undefined,
-  email: undefined,
-  phone: undefined,
-  location: undefined,
-  summary: undefined,
-  linked_in: undefined,
-  github: undefined,
+  full_name: data.value?.full_name || undefined,
+  email: data.value?.email || undefined,
+  phone: data.value?.phone || undefined,
+  location: data.value?.location || undefined,
+  summary: data.value?.summary || undefined,
+  linked_in: data.value?.linked_in || undefined,
+  github: data.value?.github || undefined,
 });
 
-async function onSubmit(event: FormSubmitEvent<PersonalInformation>) {
-  console.log(event.data);
+// TODO: cleaner if its all handled in one function
+async function onSubmit(event: FormSubmitEvent<CreatePersonalInformation>) {
+  if (data) {
+    updatePersonalInfo(
+      { ...event.data },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['personal-information'] });
+          emit('close', true);
+        },
+      },
+    );
+  }
+  else {
+    addPersonalInfo(
+      { ...event.data },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['personal-information'] });
+          emit('close', true);
+        },
+      },
+    );
+  }
 }
 </script>
 
 <template>
   <ModalsBaseModal
-    :title="m['personal_information_modal.title']()"
+    :title="data ? 'Edit' : m['personal_information_modal.title']()"
     icon="lucide:user"
     @close="emit('close', true)"
   >
     <UForm
-      :schema="PersonalInformationSchema"
+      :schema="CreatePersonalInformationSchema"
       :state
       @submit="onSubmit"
     >
@@ -81,7 +110,7 @@ async function onSubmit(event: FormSubmitEvent<PersonalInformation>) {
 
         <UButton
           type="submit"
-          :label="m['forms.submit']()"
+          :label="data ? 'Update' : m['forms.submit']()"
           color="primary"
         />
       </div>

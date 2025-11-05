@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { useQuery } from '@tanstack/vue-query';
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools';
 import { CARDS_CONFIG } from '~/contstants/cards-config';
+import { getPersonalInformation } from '~/utils/api/personal-information.fetcher';
 
-const { data: personalInformation, suspense } = useQuery({
-  queryKey: ['personal-information'],
-  queryFn: () => api.get('/personal-information'),
-});
+const { data: personalInformation, suspense } = getPersonalInformation();
 
 onServerPrefetch(async () => {
   await suspense();
