@@ -12,7 +12,7 @@
     "add": "Add",
     "edit": "Edit"
   },
-  "personal_information_modal": {
+  "personal_information": {
     "title": "Add personal information",
     "full_name": "Full name",
     "email": "Email",
@@ -25,6 +25,15 @@
   "personal_information_card": {
     "empty_title": "Noting here",
     "empty_description": "Click the add button to tell something about yourself"
+  },
+  "company": {
+    "company_name": "Company name",
+    "position": "Position",
+    "start_date": "Start date",
+    "end_date": "End date",
+    "description": "Description",
+    "technologies": "Technologies",
+    "methodologies": "Methodologies"
   },
   "forms": {
     "cancel": "Cancel",

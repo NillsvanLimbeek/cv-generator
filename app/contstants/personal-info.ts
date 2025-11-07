@@ -1,13 +1,13 @@
 import { m } from '~/i18n/messages';
 
 export const PERSONAL_TRANSLATIONS: Record<string, string> = {
-  full_name: m['personal_information_modal.full_name'](),
-  email: m['personal_information_modal.email'](),
-  phone: m['personal_information_modal.phone'](),
-  location: m['personal_information_modal.location'](),
-  summary: m['personal_information_modal.summary'](),
-  linked_in: m['personal_information_modal.linked_in'](),
-  github: m['personal_information_modal.github'](),
+  full_name: m['personal_information.full_name'](),
+  email: m['personal_information.email'](),
+  phone: m['personal_information.phone'](),
+  location: m['personal_information.location'](),
+  summary: m['personal_information.summary'](),
+  linked_in: m['personal_information.linked_in'](),
+  github: m['personal_information.github'](),
 };
 
 export const PERSONAL_INFORMATION_FIELDS = [

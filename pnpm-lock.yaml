@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@internationalized/date':
+        specifier: ^3.10.0
+        version: 3.10.0
       '@nuxt/image':
         specifier: 1.11.0
         version: 1.11.0(db0@0.3.4(drizzle-orm@0.44.7(@cloudflare/workers-types@4.20251014.0)(@opentelemetry/api@1.9.0)(kysely@0.27.6)))(ioredis@5.8.2)(magicast@0.5.1)

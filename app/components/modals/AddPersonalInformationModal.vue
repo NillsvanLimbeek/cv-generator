@@ -53,7 +53,7 @@ async function onSubmit(event: FormSubmitEvent<CreatePersonalInformation>) {
 
 <template>
   <ModalsBaseModal
-    :title="data ? 'Edit' : m['personal_information_modal.title']()"
+    :title="data ? 'Edit' : m['personal_information.title']()"
     icon="lucide:user"
     @close="emit('close', true)"
   >
