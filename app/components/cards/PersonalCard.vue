@@ -50,7 +50,10 @@ function transformUser(personalInformation: PersonalInformation): Record<string,
     @click="emit('add-personal-information')"
   >
     <div v-if="!personalInfo">
-      <UEmpty title="Nothing here" />
+      <UEmpty
+        :title="m['personal_information_card.empty_title']()"
+        :description="m['personal_information_card.empty_description']()"
+      />
     </div>
 
     <div

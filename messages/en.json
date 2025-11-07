@@ -22,6 +22,10 @@
     "linked_in": "LinkedIn",
     "github": "Github"
   },
+  "personal_information_card": {
+    "empty_title": "Noting here",
+    "empty_description": "Click the add button to tell something about yourself"
+  },
   "forms": {
     "cancel": "Cancel",
     "submit": "Submit"
