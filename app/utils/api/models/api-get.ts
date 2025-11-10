@@ -1,7 +1,7 @@
 import type { Company } from '~/models/company';
 
 export interface ApiGetResponse {
-  '/personal-information': PersonalInformation;
+  '/users': User;
   '/companies': Company[];
 }
 

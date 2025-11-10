@@ -1,23 +1,22 @@
 <script setup lang="ts">
-import type { PersonalInformation } from '~/models/personal-information';
 import { PERSONAL_TRANSLATIONS } from '~/contstants/personal-info';
 import { m } from '~/i18n/messages';
 
 interface Props {
-  personalInformation: PersonalInformation | null;
+  personalInformation: User | null;
 }
 
 const { personalInformation: personalInfo } = defineProps<Props>();
 const emit = defineEmits<{ (event: 'add-personal-information'): void }>();
 
-function transformUser(personalInformation: PersonalInformation): Record<string, any> {
+function transformUser(user: User): Record<string, any> {
   const excludeKeys = ['id', 'created_at', 'updated_at'];
   const result: Record<string, any> = {};
 
   let summaryValue = null;
   let summaryKey = null;
 
-  for (const key in personalInformation) {
+  for (const key in user) {
     if (excludeKeys.includes(key)) {
       continue;
     }
@@ -27,11 +26,11 @@ function transformUser(personalInformation: PersonalInformation): Record<string,
     // save the summary so it goes last on the list
     if (key === 'summary') {
       summaryKey = translatedKey;
-      summaryValue = personalInformation[key];
+      summaryValue = user[key];
       continue;
     }
 
-    result[translatedKey] = personalInformation[key as keyof PersonalInformation] || '-';
+    result[translatedKey] = user[key as keyof User] || '-';
   }
 
   if (summaryKey !== null) {

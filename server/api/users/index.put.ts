@@ -2,8 +2,9 @@ export default eventHandler(async (event) => {
   const data = await readBody(event);
 
   const personalInformation = await useDrizzle()
-    .insert(tables.personalInformation)
-    .values({ ...data })
+    .update(tables.users)
+    .set({ ...data })
+    .where(eq(tables.users.email, data.email))
     .returning()
     .get();
 

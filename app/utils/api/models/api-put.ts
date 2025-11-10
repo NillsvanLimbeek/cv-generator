@@ -1,7 +1,7 @@
 export interface ApiPutRequest {
-  '/personal-information': Partial<PersonalInformation>;
+  '/users': Partial<User>;
 }
 
 export interface ApiPutResponse {
-  '/personal-information': PersonalInformation;
+  '/users': User;
 }

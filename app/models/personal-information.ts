@@ -1,7 +1,7 @@
 import * as z from 'zod';
 
 // TODO: translations
-export const PersonalInformationSchema = z.object({
+export const UserSchema = z.object({
   id: z.number(),
   created_at: z.date(),
   updated_at: z.date(),
@@ -15,11 +15,11 @@ export const PersonalInformationSchema = z.object({
   github: z.string().optional().nullable(),
 });
 
-export const CreatePersonalInformationSchema = PersonalInformationSchema.omit({
+export const CreateUserSchema = UserSchema.omit({
   id: true,
   created_at: true,
   updated_at: true,
 });
 
-export type CreatePersonalInformation = z.output<typeof CreatePersonalInformationSchema>;
-export type PersonalInformation = z.output<typeof PersonalInformationSchema>;
+export type CreateUser = z.output<typeof CreateUserSchema>;
+export type User = z.output<typeof UserSchema>;

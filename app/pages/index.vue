@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { CARDS_CONFIG } from '~/contstants/cards-config';
 import { getCompanies } from '~/utils/api/companies.fetcher';
-import { getPersonalInformation } from '~/utils/api/personal-information.fetcher';
+import { getUser } from '~/utils/api/users.fetcher';
 
 function fetchAppData() {
-  const { data: personalInformation, suspense: personalSuspense } = getPersonalInformation();
+  const { data: personalInformation, suspense: personalSuspense } = getUser();
   // const { data: companies, suspense: companiesSuspense } = getCompanies();
 
   async function suspenseAll() {

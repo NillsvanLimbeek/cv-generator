@@ -10,4 +10,4 @@ export function useDrizzle() {
   return drizzle(hubDatabase(), { schema, casing: 'snake_case' });
 }
 
-export type PersonalInformation = typeof schema.personalInformation.$inferSelect;
+export type User = typeof schema.users.$inferSelect;

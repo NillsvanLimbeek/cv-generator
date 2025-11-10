@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
-import type { CreatePersonalInformation, PersonalInformation } from '~/models/personal-information';
+import type { CreateUser } from '~/models/personal-information';
 import { useQueryClient } from '@tanstack/vue-query';
 import { PERSONAL_INFORMATION_FIELDS } from '~/contstants/personal-info';
 import { m } from '~/i18n/messages';
-import { CreatePersonalInformationSchema } from '~/models/personal-information';
-import { addPersonalInformation, getPersonalInformation, updatePersonalInformation } from '~/utils/api/personal-information.fetcher';
+import { CreateUserSchema } from '~/models/personal-information';
+import { addUser, getUser, updateUser } from '~/utils/api/users.fetcher';
 
 const emit = defineEmits<{ close: [boolean] }>();
 
 const queryClient = useQueryClient();
-const { data } = getPersonalInformation();
-const { mutate: addPersonalInfo } = addPersonalInformation();
-const { mutate: updatePersonalInfo } = updatePersonalInformation();
+const { data } = getUser();
+const { mutate: addPersonalInfo } = addUser();
+const { mutate: updatePersonalInfo } = updateUser();
 
-const state = reactive<Partial<PersonalInformation>>({
+const state = reactive<Partial<User>>({
   full_name: data.value?.full_name || undefined,
   email: data.value?.email || undefined,
   phone: data.value?.phone || undefined,
@@ -25,13 +25,13 @@ const state = reactive<Partial<PersonalInformation>>({
 });
 
 // TODO: cleaner if its all handled in one function
-async function onSubmit(event: FormSubmitEvent<CreatePersonalInformation>) {
+async function onSubmit(event: FormSubmitEvent<CreateUser>) {
   if (data) {
     updatePersonalInfo(
       { ...event.data },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ['personal-information'] });
+          queryClient.invalidateQueries({ queryKey: ['user'] });
           emit('close', true);
         },
       },
@@ -42,7 +42,7 @@ async function onSubmit(event: FormSubmitEvent<CreatePersonalInformation>) {
       { ...event.data },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ['personal-information'] });
+          queryClient.invalidateQueries({ queryKey: ['user'] });
           emit('close', true);
         },
       },
@@ -58,7 +58,7 @@ async function onSubmit(event: FormSubmitEvent<CreatePersonalInformation>) {
     @close="emit('close', true)"
   >
     <UForm
-      :schema="CreatePersonalInformationSchema"
+      :schema="CreateUserSchema"
       :state
       @submit="onSubmit"
     >
