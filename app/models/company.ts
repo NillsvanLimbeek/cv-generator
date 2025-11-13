@@ -17,6 +17,7 @@ export const CompanySchema = z.object({
   id: z.number(),
   created_at: z.date(),
   updated_at: z.date(),
+  type: z.literal('company').default('company'),
 
   company_name: z.string({ error: 'Company name is required' }),
   position: z.string({ error: 'Position is required' }),

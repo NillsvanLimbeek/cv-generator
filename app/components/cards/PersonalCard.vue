@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { personalInformation: personalInfo } = defineProps<Props>();
-const emit = defineEmits<{ (event: 'add-personal-information'): void }>();
+const emit = defineEmits<{ (event: 'add'): void }>();
 
 function transformUser(user: User): Record<string, any> {
   const excludeKeys = ['id', 'created_at', 'updated_at'];
@@ -46,7 +46,7 @@ function transformUser(user: User): Record<string, any> {
     :title="m['side_menu.personal_card']()"
     :button="personalInfo ? 'Edit' : 'Add'"
     icon="lucide:user"
-    @click="emit('add-personal-information')"
+    @click="emit('add')"
   >
     <div v-if="!personalInfo">
       <UEmpty
