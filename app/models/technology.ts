@@ -4,7 +4,7 @@ export const TechnologySchema = z.object({
   id: z.number(),
   created_at: z.date(),
   updated_at: z.date(),
-  type: z.literal('technology'),
+  type: z.literal('technology').default('technology'),
 
   name: z.string({ error: 'Name is required' }),
 });

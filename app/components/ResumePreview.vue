@@ -1,16 +1,15 @@
 <script setup lang="ts">
-import type { PersonalInformation } from '~/models/personal-information';
 import { PERSONAL_INFORMATION_PREVIEW } from '~/contstants/personal-info';
 
 interface Props {
-  personalInformation: PersonalInformation | undefined;
+  user: User | undefined;
 }
 
 defineProps<Props>();
 </script>
 
 <template>
-  <div v-if="!personalInformation">
+  <div v-if="!user || !Object.keys(user).length">
     <UEmpty
       title="No preview yet"
       description="Fill in the sections on the left to see a preview of your resume"
@@ -35,7 +34,7 @@ defineProps<Props>();
     </template>
 
     <h2 class="text-4xl font-bold mb-2">
-      {{ personalInformation.full_name }}
+      {{ user.full_name }}
     </h2>
 
     <ul class="grid grid-cols-3 gap-3">
@@ -44,7 +43,7 @@ defineProps<Props>();
         :key="item.key"
         class="flex items-center gap-3"
       >
-        <UIcon :name="item.icon" /> {{ personalInformation[item.key] || '-' }}
+        <UIcon :name="item.icon" /> {{ user[item.key] || '-' }}
       </li>
     </ul>
 
@@ -54,7 +53,7 @@ defineProps<Props>();
       Summary
     </h3>
     <p className="leading-relaxed">
-      {{ personalInformation.summary }}
+      {{ user.summary }}
     </p>
   </UCard>
 </template>

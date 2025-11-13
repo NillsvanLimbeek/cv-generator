@@ -1,31 +1,30 @@
 <script setup lang="ts">
-import DeleteModal from '~/components/modals/DeleteModal.vue';
 import { CARDS_CONFIG } from '~/contstants/cards-config';
 import { getTechnologies } from '~/utils/api/technologies.fetcher';
 import { getUser } from '~/utils/api/users.fetcher';
 
 function fetchAppData() {
-  const { data: personalInformation, suspense: personalSuspense } = getUser();
+  const { data: user, suspense: userSuspense } = getUser();
   // const { data: companies, suspense: companiesSuspense } = getCompanies();
   const { data: technologies, suspense: technologiesSuspense } = getTechnologies();
 
   async function suspenseAll() {
     return await Promise.all([
-      personalSuspense(),
+      userSuspense(),
       // companiesSuspense(),
       technologiesSuspense(),
     ]);
   }
 
   return {
-    personalInformation,
+    user,
     // companies,
     technologies,
     suspense: suspenseAll,
   };
 }
 
-const { personalInformation, technologies, suspense } = fetchAppData();
+const { user, technologies, suspense } = fetchAppData();
 
 onServerPrefetch(async () => {
   await suspense();
@@ -52,14 +51,17 @@ const cards = CARDS_CONFIG.map((config) => {
         :is="card.component"
         v-for="(card, index) in cards"
         :key="index"
-        :personal-information="personalInformation"
+        :user="user"
         :companies="[]"
         :technologies
         @add="card.modal.open()"
-        @edit="card.modal.open({ technology: $event })"
+        @edit="card.modal.open({ item: $event })"
         @delete="card.deleteModal?.open({ item: $event })"
       />
     </aside>
-    <ResumePreview :personal-information="personalInformation" />
+
+    <main class="flex-1 h-full">
+      <ResumePreview :user />
+    </main>
   </div>
 </template>

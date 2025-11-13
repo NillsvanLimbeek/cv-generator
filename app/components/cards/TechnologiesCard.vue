@@ -20,7 +20,7 @@ const emit = defineEmits<{
     icon="lucide:code"
     @click="emit('add')"
   >
-    <div v-if="!technologies">
+    <div v-if="!technologies.length">
       <UEmpty
         title="Nothing here"
         description="Click the add button to add technologies"

@@ -3,14 +3,14 @@ import { PERSONAL_TRANSLATIONS } from '~/contstants/personal-info';
 import { m } from '~/i18n/messages';
 
 interface Props {
-  personalInformation: User | null;
+  user: User | null;
 }
 
-const { personalInformation: personalInfo } = defineProps<Props>();
+const { user } = defineProps<Props>();
 const emit = defineEmits<{ (event: 'add'): void }>();
 
 function transformUser(user: User): Record<string, any> {
-  const excludeKeys = ['id', 'created_at', 'updated_at'];
+  const excludeKeys = ['id', 'created_at', 'updated_at', 'type'];
   const result: Record<string, any> = {};
 
   let summaryValue = null;
@@ -44,11 +44,11 @@ function transformUser(user: User): Record<string, any> {
 <template>
   <CardsCollapsibleCardBase
     :title="m['side_menu.personal_card']()"
-    :button="personalInfo ? 'Edit' : 'Add'"
+    :button="!user || !Object.keys(user).length ? 'Add' : 'Edit'"
     icon="lucide:user"
     @click="emit('add')"
   >
-    <div v-if="!personalInfo">
+    <div v-if="!user || !Object.keys(user).length">
       <UEmpty
         :title="m['personal_information_card.empty_title']()"
         :description="m['personal_information_card.empty_description']()"
@@ -60,7 +60,7 @@ function transformUser(user: User): Record<string, any> {
       class="grid grid-cols-2 gap-3"
     >
       <div
-        v-for="[key, value] in Object.entries(transformUser(personalInfo))"
+        v-for="[key, value] in Object.entries(transformUser(user))"
         :key="key"
         class="mb-2"
       >

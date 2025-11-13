@@ -8,10 +8,10 @@ import { CreateTechnologySchema } from '~/models/technology';
 import { addTechnology } from '~/utils/api/technologies.fetcher';
 
 interface Props {
-  technology?: Technology;
+  item?: Technology;
 }
 
-const { technology } = defineProps<Props>();
+const { item: technology } = defineProps<Props>();
 const emit = defineEmits<{ close: [boolean] }>();
 
 const queryClient = useQueryClient();
@@ -73,7 +73,5 @@ function onSubmit(event: FormSubmitEvent<CreateTechnology>) {
         />
       </div>
     </UForm>
-
-    <pre>{{ JSON.stringify(technology, null, 2) }}</pre>
   </ModalsBaseModal>
 </template>
