@@ -1,4 +1,4 @@
-import type { CreateUser } from '~/models/personal-information';
+import type { CreateUser } from '~/models/user';
 import { useMutation, useQuery } from '@tanstack/vue-query';
 import { api } from './fetcher';
 

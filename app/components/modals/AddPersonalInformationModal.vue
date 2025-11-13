@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
-import type { CreateUser } from '~/models/personal-information';
+import type { CreateUser } from '~/models/user';
 import { useQueryClient } from '@tanstack/vue-query';
 import { PERSONAL_INFORMATION_FIELDS } from '~/contstants/personal-info';
 import { m } from '~/i18n/messages';
-import { CreateUserSchema } from '~/models/personal-information';
+import { CreateUserSchema } from '~/models/user';
 import { addUser, getUser, updateUser } from '~/utils/api/users.fetcher';
 
 const emit = defineEmits<{ close: [boolean] }>();

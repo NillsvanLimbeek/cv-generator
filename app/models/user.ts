@@ -5,6 +5,7 @@ export const UserSchema = z.object({
   id: z.number(),
   created_at: z.date(),
   updated_at: z.date(),
+  type: z.literal('user').default('user'),
 
   full_name: z.string({ error: 'Name is required' }),
   email: z.email({ error: iss => iss.input === undefined ? 'Email is required' : 'Invalid email' }),
