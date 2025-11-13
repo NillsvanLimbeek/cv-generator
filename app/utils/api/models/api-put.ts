@@ -1,9 +1,9 @@
-import type { CreateTechnology } from '~/models/technology';
+import type { CreateTechnology, UpdateTechnology } from '~/models/technology';
 import type { CreateUser } from '~/models/user';
 
 export interface ApiPutRequest {
   '/users': Partial<CreateUser>;
-  '/technologies': Partial<CreateTechnology>;
+  '/technologies': UpdateTechnology;
 }
 
 export interface ApiPutResponse {

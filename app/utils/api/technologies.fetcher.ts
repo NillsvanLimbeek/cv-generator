@@ -1,4 +1,4 @@
-import type { CreateTechnology } from '~/models/technology';
+import type { CreateTechnology, UpdateTechnology } from '~/models/technology';
 import { useMutation, useQuery } from '@tanstack/vue-query';
 import { api } from './fetcher';
 
@@ -20,6 +20,6 @@ export function addTechnology() {
 
 export function updateTechnology() {
   return useMutation({
-    mutationFn: (data: Partial<CreateTechnology>) => api.put('/technologies', { ...data }),
+    mutationFn: (data: UpdateTechnology) => api.put('/technologies', { ...data }),
   });
 }

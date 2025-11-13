@@ -15,5 +15,11 @@ export const CreateTechnologySchema = TechnologySchema.omit({
   updated_at: true,
 });
 
+export const UpdateTechnologySchema = TechnologySchema.omit({
+  created_at: true,
+  updated_at: true,
+});
+
 export type CreateTechnology = z.output<typeof CreateTechnologySchema>;
+export type UpdateTechnology = z.output<typeof UpdateTechnologySchema>;
 export type Technology = z.output<typeof TechnologySchema>;
