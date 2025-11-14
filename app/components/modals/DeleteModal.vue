@@ -1,12 +1,28 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends {id: string; type: 'technology'; name: string}">
+import { useQueryClient } from '@tanstack/vue-query';
 import { m } from '~/i18n/messages';
+import { removeTechnology } from '~/utils/api/technologies.fetcher';
 
 interface Props {
-  item: any;
+  item: T;
 }
 
 const { item } = defineProps<Props>();
-const emit = defineEmits<{ close: [boolean]; confirm: [any] }>();
+const emit = defineEmits<{ close: [boolean] }>();
+
+const queryClient = useQueryClient();
+const { mutate } = removeTechnology();
+
+function deleteAppData() {
+  if (item.type === 'technology') {
+    mutate(item.id, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['technologies'] });
+        emit('close', true);
+      },
+    });
+  }
+}
 </script>
 
 <template>
@@ -27,10 +43,8 @@ const emit = defineEmits<{ close: [boolean]; confirm: [any] }>();
         type="submit"
         :label="m['forms.submit']()"
         color="primary"
-        @click="emit('confirm', item)"
+        @click="deleteAppData"
       />
     </div>
-
-    <pre>{{ JSON.stringify(item, null, 2) }}</pre>
   </ModalsBaseModal>
 </template>

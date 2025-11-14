@@ -3,8 +3,8 @@ export function interpolateParams(route: string, params?: Record<string, string 
     return route;
 
   let url = route;
-  Object.entries(params).forEach(([key, value]) => {
-    url = url.replace(`:${key}`, String(value));
+  Object.entries(params).forEach(([_, value]) => {
+    url = `${url}/${value}`;
   });
 
   return url;

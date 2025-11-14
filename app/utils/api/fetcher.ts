@@ -1,5 +1,6 @@
 import type { FetchOptions } from 'ofetch';
-import type { ApiGetPathParams, ApiGetResponse } from './models/api-get';
+import type { ApiDeleteResponse } from './models/api-delete';
+import type { ApiGetResponse } from './models/api-get';
 import type { ApiPostRequest, ApiPostResponse } from './models/api-post';
 import type { ApiPutRequest, ApiPutResponse } from './models/api-put';
 import { ofetch } from 'ofetch';
@@ -11,9 +12,10 @@ const baseApi = ofetch.create({
 
 async function get<T extends keyof ApiGetResponse>(
   route: T,
-  options?: FetchOptions & (T extends keyof ApiGetPathParams ? { params: ApiGetPathParams[T] } : { params?: never }),
+  params?: Record<string, string>,
+  options?: FetchOptions,
 ): Promise<ApiGetResponse[T]> {
-  const url = interpolateParams(route, options?.params);
+  const url = interpolateParams(route, params);
   const res = await baseApi(url, {
     method: 'GET',
     ...options,
@@ -50,8 +52,23 @@ async function put<T extends keyof ApiPutRequest>(
   return res;
 }
 
+async function remove<T extends keyof ApiDeleteResponse>(
+  route: T,
+  params: Record<string, string>,
+  options?: FetchOptions,
+): Promise<ApiDeleteResponse[T]> {
+  const url = interpolateParams(route, params);
+  const res = await baseApi(url, {
+    method: 'DELETE',
+    ...options,
+  });
+
+  return res;
+}
+
 export const api = {
   get,
   post,
   put,
+  remove,
 };

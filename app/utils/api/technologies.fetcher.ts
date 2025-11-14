@@ -23,3 +23,9 @@ export function updateTechnology() {
     mutationFn: (data: UpdateTechnology) => api.put('/technologies', { ...data }),
   });
 }
+
+export function removeTechnology() {
+  return useMutation({
+    mutationFn: (id: string) => api.remove('/technologies', { id }),
+  });
+}

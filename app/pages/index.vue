@@ -23,7 +23,6 @@ function fetchAppData() {
     suspense: suspenseAll,
   };
 }
-
 const { user, technologies, suspense } = fetchAppData();
 
 onServerPrefetch(async () => {
@@ -38,7 +37,7 @@ const cards = CARDS_CONFIG.map((config) => {
     component: cardComponent,
     modal: overlay.create(modalComponent),
     deleteModal: deleteModalComponent
-      ? overlay.create(deleteModalComponent, { props: { onConfirm: e => console.log('confirm', e) } })
+      ? overlay.create(deleteModalComponent)
       : null,
   };
 });
