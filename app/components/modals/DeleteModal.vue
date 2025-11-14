@@ -13,7 +13,7 @@ const emit = defineEmits<{ close: [boolean] }>();
 const queryClient = useQueryClient();
 const { mutate } = removeTechnology();
 
-function deleteAppData() {
+function deleteAppData(item: T) {
   if (item.type === 'technology') {
     mutate(item.id, {
       onSuccess: () => {
@@ -43,7 +43,7 @@ function deleteAppData() {
         type="submit"
         :label="m['forms.submit']()"
         color="primary"
-        @click="deleteAppData"
+        @click="() => deleteAppData(item)"
       />
     </div>
   </ModalsBaseModal>

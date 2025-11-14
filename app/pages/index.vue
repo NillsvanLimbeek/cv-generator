@@ -1,29 +1,8 @@
 <script setup lang="ts">
 import { CARDS_CONFIG } from '~/contstants/cards-config';
-import { getTechnologies } from '~/utils/api/technologies.fetcher';
-import { getUser } from '~/utils/api/users.fetcher';
+import { fetchAppData } from '~/utils/api/fetch-app-data';
 
-function fetchAppData() {
-  const { data: user, suspense: userSuspense } = getUser();
-  // const { data: companies, suspense: companiesSuspense } = getCompanies();
-  const { data: technologies, suspense: technologiesSuspense } = getTechnologies();
-
-  async function suspenseAll() {
-    return await Promise.all([
-      userSuspense(),
-      // companiesSuspense(),
-      technologiesSuspense(),
-    ]);
-  }
-
-  return {
-    user,
-    // companies,
-    technologies,
-    suspense: suspenseAll,
-  };
-}
-const { user, technologies, suspense } = fetchAppData();
+const { user, companies, technologies, suspense } = fetchAppData();
 
 onServerPrefetch(async () => {
   await suspense();
@@ -51,7 +30,7 @@ const cards = CARDS_CONFIG.map((config) => {
         v-for="(card, index) in cards"
         :key="index"
         :user="user"
-        :companies="[]"
+        :companies
         :technologies
         @add="card.modal.open()"
         @edit="card.modal.open({ item: $event })"

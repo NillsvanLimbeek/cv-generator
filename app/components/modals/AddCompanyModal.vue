@@ -1,24 +1,45 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
-import type { CreateCompany } from '~/models/company';
+import type { Company, CreateCompany } from '~/models/company';
+import { useQueryClient } from '@tanstack/vue-query';
 import { ADD_COMPANY_FIELDS } from '~/contstants/add-company';
 import { m } from '~/i18n/messages';
 import { CreateCompanySchema } from '~/models/company';
+import { addCompany } from '~/utils/api/companies.fetcher';
 
+interface Props {
+  item?: Company;
+}
+
+const { item: company } = defineProps<Props>();
 const emit = defineEmits<{ close: [boolean] }>();
+
+const queryClient = useQueryClient();
+const { mutate: add } = addCompany();
 
 const state = reactive<Partial<CreateCompany>>({
   company_name: undefined,
   description: undefined,
-  end_date: undefined,
   methodologies: undefined,
   position: undefined,
-  start_date: undefined,
   technologies: undefined,
 });
 
 async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
-  console.log(event.data);
+  const data = { ...event.data };
+  const options = {
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['companies'] });
+      emit('close', true);
+    },
+  };
+
+  if (company && !objectHasKeys(company)) {
+    // update({ id: technology.id, ...data }, options);
+  }
+  else {
+    add(data, options);
+  }
 }
 </script>
 

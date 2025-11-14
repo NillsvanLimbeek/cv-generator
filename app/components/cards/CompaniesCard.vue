@@ -7,14 +7,14 @@ interface Props {
 }
 
 defineProps<Props>();
-const emit = defineEmits<{ (event: 'add-company'): void }>();
+const emit = defineEmits<{ (event: 'add'): void }>();
 </script>
 
 <template>
   <CardsCollapsibleCardBase
     :title="m['side_menu.companies_card']()"
     icon="lucide:briefcase"
-    @click="emit('add-company')"
+    @click="emit('add')"
   >
     <div>
       <UEmpty

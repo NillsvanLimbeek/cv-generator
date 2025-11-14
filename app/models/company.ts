@@ -5,7 +5,7 @@ const internationalizedDateSchema = z.any()
     return true;
   }, { message: 'Invalid date format' })
   .transform((date) => {
-    if (date == null)
+    if (date === null)
       return date;
 
     const jsDate = date.toDate ? date.toDate('UTC') : new Date(date.year, date.month - 1, date.day);
