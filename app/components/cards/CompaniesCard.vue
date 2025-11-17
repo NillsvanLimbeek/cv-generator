@@ -7,7 +7,11 @@ interface Props {
 }
 
 defineProps<Props>();
-const emit = defineEmits<{ (event: 'add'): void }>();
+const emit = defineEmits<{
+  (event: 'add'): void;
+  (event: 'edit', payload: Company): void;
+  (event: 'delete', payload: Company): void;
+}>();
 </script>
 
 <template>
@@ -16,11 +20,23 @@ const emit = defineEmits<{ (event: 'add'): void }>();
     icon="lucide:briefcase"
     @click="emit('add')"
   >
-    <div>
+    <div v-if="!companies.length">
       <UEmpty
         title="Nothing here..."
         description="Click the add button to add companies to your resume"
       />
+    </div>
+
+    <div v-else>
+      <ul class="flex flex-col gap-3 mt-3">
+        <GenericItem
+          v-for="company in companies"
+          :key="company.id"
+          :item="company"
+          @edit="emit('edit', company)"
+          @delete="emit('delete', company)"
+        />
+      </ul>
     </div>
   </CardsCollapsibleCardBase>
 </template>

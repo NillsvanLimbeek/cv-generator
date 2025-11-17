@@ -22,7 +22,7 @@ export const companies = sqliteTable('companies', {
   updated_at: integer('updated_at', { mode: 'timestamp' }).notNull().default(sql`(unixepoch())`).$onUpdate(() => new Date()),
   type: text('type').notNull(),
 
-  company_name: text('company_name').notNull().unique(),
+  name: text('name').notNull().unique(),
   position: text('position').notNull(),
   start_date: integer('start_date', { mode: 'timestamp' }).notNull(),
   end_date: integer('end_date', { mode: 'timestamp' }),
@@ -48,20 +48,20 @@ export const technologiesToCompanies = sqliteTable('technologies_to_companies', 
     .references(() => technologies.id, { onDelete: 'cascade' }),
 });
 
-export const usersRelations = relations(users, ({ many }) => ({
-  usersToTags: many(technologiesToCompanies),
+export const companiesRelations = relations(companies, ({ many }) => ({
+  technologies_to_companies: many(technologiesToCompanies),
 }));
 
-export const tagsRelations = relations(technologies, ({ many }) => ({
-  usersToTags: many(technologiesToCompanies),
+export const technologiesRelations = relations(technologies, ({ many }) => ({
+  technologies_to_companies: many(technologiesToCompanies),
 }));
 
-export const usersToTagsRelations = relations(technologiesToCompanies, ({ one }) => ({
-  user: one(companies, {
+export const technologiesToCompaniesRelations = relations(technologiesToCompanies, ({ one }) => ({
+  company: one(companies, {
     fields: [technologiesToCompanies.company_id],
     references: [companies.id],
   }),
-  tag: one(technologies, {
+  technology: one(technologies, {
     fields: [technologiesToCompanies.technology_id],
     references: [technologies.id],
   }),

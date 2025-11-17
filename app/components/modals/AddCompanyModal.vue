@@ -6,6 +6,7 @@ import { ADD_COMPANY_FIELDS } from '~/contstants/add-company';
 import { m } from '~/i18n/messages';
 import { CreateCompanySchema } from '~/models/company';
 import { addCompany } from '~/utils/api/companies.fetcher';
+import { getTechnologies } from '~/utils/api/technologies.fetcher';
 
 interface Props {
   item?: Company;
@@ -14,19 +15,22 @@ interface Props {
 const { item: company } = defineProps<Props>();
 const emit = defineEmits<{ close: [boolean] }>();
 
+const { data: technologies } = getTechnologies();
+
 const queryClient = useQueryClient();
 const { mutate: add } = addCompany();
 
 const state = reactive<Partial<CreateCompany>>({
-  company_name: undefined,
-  description: undefined,
-  methodologies: undefined,
-  position: undefined,
-  technologies: undefined,
+  name: company?.name || undefined,
+  description: company?.description || undefined,
+  // methodologies: company?.methodologies.map(methdology => methdology.id) || undefined,
+  position: company?.position || undefined,
+  technologies: company?.technologies.map(technology => technology.id) || undefined,
 });
 
 async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
   const data = { ...event.data };
+
   const options = {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['companies'] });
@@ -67,7 +71,10 @@ async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
           </div>
 
           <div v-if="field.type === 'select'">
-            <Select v-model="state[field.name]" />
+            <Select
+              v-model="state[field.name]"
+              :items="technologies?.map(technology => ({ id: technology.id, label: technology.name }))"
+            />
           </div>
 
           <UInput

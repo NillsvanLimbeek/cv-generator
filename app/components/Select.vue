@@ -1,37 +1,42 @@
-<script setup lang="ts">
-const technologies = ref(['vue', 'react', 'svelte']);
-
-const modelValue = defineModel<string[]>();
-
-function selectItem(e: string) {
-  modelValue.value = [...(modelValue.value || []), e];
-  technologies.value = technologies.value.filter(tech => tech !== e);
+<script setup lang="ts" generic="T extends {id: number; label: string}">
+interface Props {
+  items?: T[];
 }
 
-function removeItem(item: string) {
-  modelValue.value = modelValue.value?.filter(selected => selected !== item);
-  technologies.value.push(item);
+const { items } = defineProps<Props>();
+
+const modelValue = defineModel<number[]>();
+const selected = computed(() => {
+  return items?.filter(item => modelValue.value?.includes(item.id));
+});
+
+function selectItem(e: { id: number; label: string }) {
+  modelValue.value = [...(modelValue.value || []), e.id];
+}
+
+function removeItem(item: { id: number; label: string }) {
+  modelValue.value = modelValue.value?.filter(selected => selected !== item.id);
 }
 </script>
 
 <template>
   <div class="w-full mb-3">
     <USelectMenu
-      :items="technologies"
+      :items
       class="w-full"
-      @update:model-value="selectItem"
+      @update:model-value="(e) => selectItem(e)"
     />
   </div>
 
   <div class="flex gap-3">
     <UBadge
-      v-for="item in modelValue"
-      :key="item"
+      v-for="item in selected"
+      :key="item.id"
       size="lg"
       trailing-icon="lucide:x"
       @click="() => removeItem(item)"
     >
-      {{ item }}
+      {{ item.label }}
     </UBadge>
   </div>
 </template>

@@ -11,5 +11,5 @@ export function useDrizzle() {
 }
 
 export type User = typeof schema.users.$inferSelect;
-export type Company = typeof schema.companies.$inferInsert;
+export type Company = typeof schema.companies.$inferSelect;
 export type Technology = typeof schema.technologies.$inferSelect;

@@ -1,4 +1,7 @@
-export default eventHandler(async (event) => {
+import type { CreateCompany } from '~~/app/models/company';
+import { technologiesToCompanies } from '~~/server/database/schema';
+
+export default defineEventHandler<{ body: CreateCompany }>(async (event) => {
   const data = await readBody(event);
 
   const company = await useDrizzle()
@@ -10,6 +13,13 @@ export default eventHandler(async (event) => {
     })
     .returning()
     .get();
+
+  await useDrizzle().insert(technologiesToCompanies).values(
+    data.technologies.map(tech => ({
+      company_id: company.id,
+      technology_id: tech,
+    })),
+  );
 
   return company;
 });

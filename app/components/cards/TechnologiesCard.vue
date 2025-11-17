@@ -29,28 +29,13 @@ const emit = defineEmits<{
 
     <div v-else>
       <ul class="flex flex-col gap-3 mt-3">
-        <li
-          v-for="technolgy in technologies"
-          :key="technolgy.id"
-          class="flex items-center justify-between p-2 rounded-lg border border-primary/20"
-        >
-          {{ technolgy.name }}
-
-          <div class="flex gap-2">
-            <UButton
-              icon="lucide:edit"
-              size="sm"
-              variant="outline"
-              @click="() => emit('edit', technolgy)"
-            />
-            <UButton
-              icon="lucide:trash"
-              size="sm"
-              variant="outline"
-              @click="() => emit('delete', technolgy)"
-            />
-          </div>
-        </li>
+        <GenericItem
+          v-for="technology in technologies"
+          :key="technology.id"
+          :item="technology"
+          @edit="emit('edit', technology)"
+          @delete="emit('delete', technology)"
+        />
       </ul>
     </div>
   </CardsCollapsibleCardBase>

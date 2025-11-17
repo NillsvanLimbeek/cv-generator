@@ -1,5 +1,38 @@
-export default eventHandler(async () => {
-  const todos = await useDrizzle().query.companies.findMany();
+import type { Company } from '~~/app/models/company';
 
-  return todos;
+export default eventHandler(async (): Promise<Company[]> => {
+  const res = await useDrizzle().query.companies.findMany({
+    with: {
+      technologies_to_companies: {
+        with: {
+          technology: true,
+        },
+      },
+    },
+  });
+
+  const companies = res.map(company => ({
+    id: company.id,
+    created_at: company.created_at,
+    updated_at: company.updated_at,
+    type: 'company' as const,
+
+    name: company.name,
+    position: company.position,
+    start_date: company.start_date,
+    end_date: company.end_date || undefined,
+    description: company.description,
+
+    technologies: company.technologies_to_companies.map(technology => ({
+      ...technology.technology,
+      type: 'technology' as const,
+    })),
+
+    methodologies: company.technologies_to_companies.map(technology => ({
+      ...technology.technology,
+      type: 'methodology' as const,
+    })),
+  }));
+
+  return companies;
 });

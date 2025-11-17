@@ -1,7 +1,7 @@
 import { m } from '~/i18n/messages';
 
 export const ADD_COMPANY_FIELDS = [
-  { name: 'company_name', label: m['company.company_name'](), type: 'text' },
+  { name: 'name', label: m['company.company_name'](), type: 'text' },
   { name: 'position', label: m['company.position'](), type: 'text' },
   { name: 'start_date', label: m['company.start_date'](), type: 'date' },
   { name: 'end_date', label: m['company.end_date'](), type: 'date' },
