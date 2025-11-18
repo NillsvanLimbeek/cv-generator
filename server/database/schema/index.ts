@@ -1,0 +1,11 @@
+import * as companies from './companies';
+import * as methodologies from './methodologies';
+import * as technologies from './technologies';
+import * as users from './users';
+
+export const schema = {
+  ...companies,
+  ...technologies,
+  ...methodologies,
+  ...users,
+};
