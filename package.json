@@ -9,7 +9,8 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "machine-translate": "inlang machine translate --project project.inlang",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@internationalized/date": "^3.10.0",

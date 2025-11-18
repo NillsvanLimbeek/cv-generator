@@ -1,8 +1,10 @@
 import type { Component } from 'vue';
 import CompaniesCard from '~/components/cards/CompaniesCard.vue';
+import MethodologiesCard from '~/components/cards/MethodologiesCard.vue';
 import PersonalCard from '~/components/cards/PersonalCard.vue';
 import TechnologiesCard from '~/components/cards/TechnologiesCard.vue';
 import AddCompanyModal from '~/components/modals/AddCompanyModal.vue';
+import AddMethodologyModal from '~/components/modals/AddMethodologyModal.vue';
 import AddPersonalInformationModal from '~/components/modals/AddPersonalInformationModal.vue';
 import AddTechnologyModal from '~/components/modals/AddTechnologyModal.vue';
 import DeleteModal from '~/components/modals/DeleteModal.vue';
@@ -28,11 +30,11 @@ export const CARDS_CONFIG: CardConfig[] = [
     modalComponent: AddTechnologyModal,
     deleteModalComponent: DeleteModal,
   },
-  // {
-  //   cardComponent: MethodologiesCard,
-  //   modalComponent: AddMethodologyModal,
-  //   event: 'add-methodologies',
-  // },
+  {
+    cardComponent: MethodologiesCard,
+    modalComponent: AddMethodologyModal,
+    deleteModalComponent: DeleteModal,
+  },
   // {
   //   cardComponent: EducationCard,
   //   modalComponent: AddEducationModal,

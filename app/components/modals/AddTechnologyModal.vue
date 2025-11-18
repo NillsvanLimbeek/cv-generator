@@ -15,8 +15,8 @@ const { item: technology } = defineProps<Props>();
 const emit = defineEmits<{ close: [boolean] }>();
 
 const queryClient = useQueryClient();
-const { mutate: addTech } = addTechnology();
-const { mutate: updateTech } = updateTechnology();
+const { mutate: add } = addTechnology();
+const { mutate: update } = updateTechnology();
 
 const state = reactive<Partial<CreateTechnology>>({
   name: technology?.name || undefined,
@@ -32,10 +32,10 @@ function onSubmit(event: FormSubmitEvent<CreateTechnology>) {
   };
 
   if (technology && !objectHasKeys(technology)) {
-    updateTech({ id: technology.id, ...data }, options);
+    update({ id: technology.id, ...data }, options);
   }
   else {
-    addTech(data, options);
+    add(data, options);
   }
 }
 </script>

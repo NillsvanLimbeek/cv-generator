@@ -38,6 +38,9 @@
   "technology": {
     "name": "Name"
   },
+  "methodolody": {
+    "name": "Name"
+  },
   "forms": {
     "cancel": "Cancel",
     "submit": "Submit"

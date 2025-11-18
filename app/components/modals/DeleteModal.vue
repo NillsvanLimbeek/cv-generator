@@ -1,6 +1,7 @@
-<script setup lang="ts" generic="T extends {id: string; type: 'technology'; name: string}">
+<script setup lang="ts" generic="T extends {id: string; type: 'technology'|'methodology'; name: string}">
 import { useQueryClient } from '@tanstack/vue-query';
 import { m } from '~/i18n/messages';
+import { removeMethodology } from '~/utils/api/methodolgy.fetcher';
 import { removeTechnology } from '~/utils/api/technologies.fetcher';
 
 interface Props {
@@ -11,13 +12,23 @@ const { item } = defineProps<Props>();
 const emit = defineEmits<{ close: [boolean] }>();
 
 const queryClient = useQueryClient();
-const { mutate } = removeTechnology();
+const { mutate: technology } = removeTechnology();
+const { mutate: methodology } = removeMethodology();
 
 function deleteAppData(item: T) {
   if (item.type === 'technology') {
-    mutate(item.id, {
+    technology(item.id, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['technologies'] });
+        emit('close', true);
+      },
+    });
+  }
+
+  if (item.type === 'methodology') {
+    methodology(item.id, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['methodologies'] });
         emit('close', true);
       },
     });

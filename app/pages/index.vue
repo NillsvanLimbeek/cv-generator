@@ -2,7 +2,7 @@
 import { CARDS_CONFIG } from '~/contstants/cards-config';
 import { fetchAppData } from '~/utils/api/fetch-app-data';
 
-const { user, companies, technologies, suspense } = fetchAppData();
+const { user, companies, technologies, methodologies, suspense } = fetchAppData();
 
 onServerPrefetch(async () => {
   await suspense();
@@ -32,6 +32,7 @@ const cards = CARDS_CONFIG.map((config) => {
         :user="user"
         :companies
         :technologies
+        :methodologies
         @add="card.modal.open()"
         @edit="card.modal.open({ item: $event })"
         @delete="card.deleteModal?.open({ item: $event })"
