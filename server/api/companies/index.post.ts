@@ -1,5 +1,5 @@
 import type { CreateCompany } from '~~/app/models/company';
-import { technologiesToCompanies } from '~~/server/database/schema';
+import { technologiesToCompanies } from '~~/server/database/schema/technologies';
 
 export default defineEventHandler<{ body: CreateCompany }>(async (event) => {
   const data = await readBody(event);

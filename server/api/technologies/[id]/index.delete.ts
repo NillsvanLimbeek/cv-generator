@@ -10,7 +10,7 @@ export default eventHandler(async (event) => {
 
   const technology = await useDrizzle()
     .delete(tables.technologies)
-    .where(eq(tables.technologies.id, id))
+    .where(eq(tables.technologies.id, Number(id)))
     .returning()
     .get();
 

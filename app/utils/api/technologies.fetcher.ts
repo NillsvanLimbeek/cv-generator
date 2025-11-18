@@ -7,7 +7,7 @@ export function getTechnologies() {
     queryKey: ['technologies'],
     queryFn: async () => {
       const data = await api.get('/technologies');
-      return data ?? {};
+      return data ?? [];
     },
   });
 }
