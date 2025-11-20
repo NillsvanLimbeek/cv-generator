@@ -16,13 +16,13 @@ const emit = defineEmits<{
 
     <div class="flex gap-2">
       <UButton
-        icon="lucide:edit"
+        icon="lucide:edit-2"
         size="sm"
         variant="outline"
         @click="() => emit('edit')"
       />
       <UButton
-        icon="lucide:trash"
+        icon="lucide:trash-2"
         size="sm"
         variant="outline"
         @click="() => emit('delete')"

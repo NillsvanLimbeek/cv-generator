@@ -1,4 +1,4 @@
-import type { CreateUser } from '~/models/user';
+import type { CreateUser, UpdateUser } from '~/models/user';
 import { useMutation, useQuery } from '@tanstack/vue-query';
 import { api } from './fetcher';
 
@@ -20,6 +20,6 @@ export function addUser() {
 
 export function updateUser() {
   return useMutation({
-    mutationFn: (data: Partial<CreateUser>) => api.put('/users', { ...data }),
+    mutationFn: (data: UpdateUser) => api.put('/users', { ...data }),
   });
 }

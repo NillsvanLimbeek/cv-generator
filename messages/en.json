@@ -20,7 +20,8 @@
     "location": "Location",
     "summary": "Summary",
     "linked_in": "LinkedIn",
-    "github": "Github"
+    "github": "Github",
+    "technologies": "Technologies"
   },
   "personal_information_card": {
     "empty_title": "Noting here",

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { PERSONAL_INFORMATION_PREVIEW } from '~/contstants/personal-info';
+import type { User } from '~/models/user';
+import { PERSONAL_INFORMATION_PREVIEW } from '~/contstants/add-personal-info';
 
 interface Props {
   user: User | undefined;

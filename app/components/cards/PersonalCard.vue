@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { PERSONAL_TRANSLATIONS } from '~/contstants/personal-info';
+import type { User } from '~/models/user';
+import { PERSONAL_TRANSLATIONS } from '~/contstants/add-personal-info';
 import { m } from '~/i18n/messages';
 
 interface Props {
@@ -10,7 +11,7 @@ const { user } = defineProps<Props>();
 const emit = defineEmits<{ (event: 'add'): void }>();
 
 function transformUser(user: User): Record<string, any> {
-  const excludeKeys = ['id', 'created_at', 'updated_at', 'type'];
+  const excludeKeys = ['id', 'created_at', 'updated_at', 'type', 'technologies'];
   const result: Record<string, any> = {};
 
   let summaryValue = null;
@@ -63,6 +64,7 @@ function transformUser(user: User): Record<string, any> {
         v-for="[key, value] in Object.entries(transformUser(user))"
         :key="key"
         class="mb-2"
+        :class="{ 'col-span-2': key === 'summary' }"
       >
         <p class="text-xs font-medium uppercase tracking-wide">
           {{ key }}
@@ -70,6 +72,21 @@ function transformUser(user: User): Record<string, any> {
         <p class="text-sm ">
           {{ value }}
         </p>
+      </div>
+
+      <div class="col-span-2">
+        <p class="text-xs font-medium uppercase tracking-wide mb-2">
+          Technologies
+        </p>
+
+        <div class="flex gap-3">
+          <UBadge
+            v-for="technology in user.technologies"
+            :key="technology.id"
+          >
+            {{ technology.name }}
+          </UBadge>
+        </div>
       </div>
     </div>
   </CardsCollapsibleCardBase>

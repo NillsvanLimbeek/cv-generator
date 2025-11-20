@@ -50,6 +50,13 @@
       "when": 1763456965584,
       "tag": "0006_parched_talkback",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1763630773785,
+      "tag": "0007_broken_nighthawk",
+      "breakpoints": true
     }
   ]
 }
