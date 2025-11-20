@@ -2,18 +2,6 @@ import * as z from 'zod';
 import { MethodologySchema } from './methodolody';
 import { TechnologySchema } from './technology';
 
-const internationalizedDateSchema = z.any()
-  .refine(() => {
-    return true;
-  }, { message: 'Invalid date format' })
-  .transform((date) => {
-    if (date === null)
-      return date;
-
-    const jsDate = date.toDate ? date.toDate('UTC') : new Date(date.year, date.month - 1, date.day);
-    return jsDate.getTime();
-  });
-
 export const CompanySchema = z.object({
   id: z.number(),
   created_at: z.date(),
@@ -22,8 +10,8 @@ export const CompanySchema = z.object({
 
   name: z.string(),
   position: z.string(),
-  start_date: z.date(),
-  end_date: z.date().optional(),
+  start_date: z.number(),
+  end_date: z.number().optional(),
   description: z.string(),
   technologies: z.array(TechnologySchema),
   methodologies: z.array(MethodologySchema),
@@ -35,12 +23,17 @@ export const CreateCompanySchema = z.object({
 
   name: z.string({ error: 'Company name is required' }),
   position: z.string({ error: 'Position is required' }),
-  start_date: internationalizedDateSchema,
-  end_date: internationalizedDateSchema.optional(),
-  description: z.string({ error: 'description is required' }),
-  technologies: z.array(z.number()),
-  methodologies: z.array(z.number()),
+  start_date: z.number({ error: 'Start date is required' }),
+  end_date: z.number().optional(),
+  description: z.string({ error: 'Description is required' }),
+  technologies: z.array(z.number()).min(1, { error: 'Technology is required' }),
+  methodologies: z.array(z.number()).min(1, { error: 'Methododlogy is required' }),
+});
+
+export const UpdateCompanySchema = CreateCompanySchema.extend({
+  id: z.number(),
 });
 
 export type CreateCompany = z.output<typeof CreateCompanySchema>;
+export type UpdateCompany = z.output<typeof UpdateCompanySchema>;
 export type Company = z.output<typeof CompanySchema>;

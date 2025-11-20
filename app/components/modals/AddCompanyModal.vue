@@ -5,7 +5,8 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { ADD_COMPANY_FIELDS } from '~/contstants/add-company';
 import { m } from '~/i18n/messages';
 import { CreateCompanySchema } from '~/models/company';
-import { addCompany } from '~/utils/api/companies.fetcher';
+import { addCompany, updateCompany } from '~/utils/api/companies.fetcher';
+import { getMethodologies } from '~/utils/api/methodolgy.fetcher';
 import { getTechnologies } from '~/utils/api/technologies.fetcher';
 
 interface Props {
@@ -16,21 +17,41 @@ const { item: company } = defineProps<Props>();
 const emit = defineEmits<{ close: [boolean] }>();
 
 const { data: technologies } = getTechnologies();
+const { data: methodologies } = getMethodologies();
 
 const queryClient = useQueryClient();
 const { mutate: add } = addCompany();
+const { mutate: update } = updateCompany();
 
 const state = reactive<Partial<CreateCompany>>({
   name: company?.name || undefined,
   description: company?.description || undefined,
-  // methodologies: company?.methodologies.map(methdology => methdology.id) || undefined,
+  methodologies: company?.methodologies.map(methdology => methdology.id) || undefined,
   position: company?.position || undefined,
   technologies: company?.technologies.map(technology => technology.id) || undefined,
+  start_date: company?.start_date || undefined,
+  end_date: company?.end_date || undefined,
 });
 
+function getSelectItems(fieldName: keyof CreateCompany) {
+  if (fieldName === 'technologies') {
+    return technologies.value?.map(technology => ({
+      id: technology.id,
+      label: technology.name,
+    })) || [];
+  }
+
+  if (fieldName === 'methodologies') {
+    return methodologies.value?.map(methodology => ({
+      id: methodology.id,
+      label: methodology.name,
+    })) || [];
+  }
+
+  return [];
+}
 async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
   const data = { ...event.data };
-
   const options = {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['companies'] });
@@ -39,7 +60,7 @@ async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
   };
 
   if (company && !objectHasKeys(company)) {
-    // update({ id: technology.id, ...data }, options);
+    update({ id: company.id, ...data }, options);
   }
   else {
     add(data, options);
@@ -73,7 +94,7 @@ async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
           <div v-if="field.type === 'select'">
             <Select
               v-model="state[field.name]"
-              :items="technologies?.map(technology => ({ id: technology.id, label: technology.name }))"
+              :items="getSelectItems(field.name)"
             />
           </div>
 

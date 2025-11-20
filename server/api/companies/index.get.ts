@@ -8,6 +8,11 @@ export default eventHandler(async (): Promise<Company[]> => {
           technology: true,
         },
       },
+      methodologies_to_companies: {
+        with: {
+          methodology: true,
+        },
+      },
     },
   });
 
@@ -19,8 +24,8 @@ export default eventHandler(async (): Promise<Company[]> => {
 
     name: company.name,
     position: company.position,
-    start_date: company.start_date,
-    end_date: company.end_date || undefined,
+    start_date: company.start_date.getTime(),
+    end_date: company.end_date?.getTime() || undefined,
     description: company.description,
 
     technologies: company.technologies_to_companies.map(technology => ({
@@ -28,8 +33,8 @@ export default eventHandler(async (): Promise<Company[]> => {
       type: 'technology' as const,
     })),
 
-    methodologies: company.technologies_to_companies.map(technology => ({
-      ...technology.technology,
+    methodologies: company.methodologies_to_companies.map(methodology => ({
+      ...methodology.methodology,
       type: 'methodology' as const,
     })),
   }));
