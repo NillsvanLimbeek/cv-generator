@@ -42,7 +42,7 @@ function onSubmit(event: FormSubmitEvent<CreateMethodology>) {
 
 <template>
   <ModalsBaseModal
-    title="Add Methodology"
+    :title="m['company.title']()"
     icon="lucide:target"
     @close="emit('close', true)"
   >

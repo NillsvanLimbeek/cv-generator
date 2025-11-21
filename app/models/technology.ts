@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { m } from '~/i18n/messages';
 
 export const TechnologySchema = z.object({
   id: z.number(),
@@ -6,7 +7,7 @@ export const TechnologySchema = z.object({
   updated_at: z.date(),
   type: z.literal('technology').default('technology'),
 
-  name: z.string({ error: 'Name is required' }),
+  name: z.string({ error: m['forms.is_required']({ name: m['technology.name']() }) }),
 });
 
 export const CreateTechnologySchema = TechnologySchema.omit({

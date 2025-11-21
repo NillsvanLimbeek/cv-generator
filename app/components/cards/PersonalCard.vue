@@ -51,8 +51,8 @@ function transformUser(user: User): Record<string, any> {
   >
     <div v-if="!user || !Object.keys(user).length">
       <UEmpty
-        :title="m['personal_information_card.empty_title']()"
-        :description="m['personal_information_card.empty_description']()"
+        :title="m['empty_cards.nothing_here']()"
+        :description="m['empty_cards.personal_card']()"
       />
     </div>
 

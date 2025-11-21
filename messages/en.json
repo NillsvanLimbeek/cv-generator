@@ -12,8 +12,18 @@
     "add": "Add",
     "edit": "Edit"
   },
-  "personal_information": {
+  "empty_cards": {
+    "nothing_here": "Nothing here...",
+    "personal_card": "Click the add button to tell something about yourself",
+    "companies_card": "Click the add button to add companies to your resume",
+    "technologies_card": "Click the add button to add technologies",
+    "methodologies_card": "Click the add button to add methodologies",
+    "certifications_card": "Click the add button to add certifications",
+    "education_card": "Click the add buttin to add your education"
+  },
+  "user": {
     "title": "Add personal information",
+    "title_edit": "Edit personal information",
     "full_name": "Full name",
     "email": "Email",
     "phone": "Phone",
@@ -23,11 +33,8 @@
     "github": "Github",
     "technologies": "Technologies"
   },
-  "personal_information_card": {
-    "empty_title": "Noting here",
-    "empty_description": "Click the add button to tell something about yourself"
-  },
   "company": {
+    "title": "Add company",
     "company_name": "Company name",
     "position": "Position",
     "start_date": "Start date",
@@ -37,13 +44,28 @@
     "methodologies": "Methodologies"
   },
   "technology": {
+    "title": "Add technology",
     "name": "Name"
   },
   "methodolody": {
+    "title": "Add methodology",
     "name": "Name"
+  },
+  "education": {
+    "title": "Add education"
+  },
+  "certification": {
+    "title": "Add certification"
+  },
+  "delete": {
+    "title": "Delete {name}",
+    "are_you_sure": "Are you sure you want to delete {name}?",
+    "permanent": "This action cannot be undone"
   },
   "forms": {
     "cancel": "Cancel",
-    "submit": "Submit"
+    "submit": "Submit",
+    "is_required": "{name} is required",
+    "invalid_email": "Invalid email"
   }
 }

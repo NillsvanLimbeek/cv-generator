@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { m } from '~/i18n/messages';
 import { MethodologySchema } from './methodolody';
 import { TechnologySchema } from './technology';
 
@@ -17,17 +18,16 @@ export const CompanySchema = z.object({
   methodologies: z.array(MethodologySchema),
 });
 
-// TODO: translations
 export const CreateCompanySchema = z.object({
   type: z.literal('company').default('company'),
 
-  name: z.string({ error: 'Company name is required' }),
-  position: z.string({ error: 'Position is required' }),
-  start_date: z.number({ error: 'Start date is required' }),
+  name: z.string({ error: m['forms.is_required']({ name: m['company.company_name']() }) }),
+  position: z.string({ error: m['forms.is_required']({ name: m['company.position']() }) }),
+  start_date: z.number({ error: m['forms.is_required']({ name: m['company.start_date']() }) }),
   end_date: z.number().optional(),
-  description: z.string({ error: 'Description is required' }),
-  technologies: z.array(z.number()).min(1, { error: 'Technology is required' }),
-  methodologies: z.array(z.number()).min(1, { error: 'Methododlogy is required' }),
+  description: z.string({ error: m['forms.is_required']({ name: m['company.description']() }) }),
+  technologies: z.array(z.number()).min(1, { error: m['forms.is_required']({ name: m['company.technologies']() }) }),
+  methodologies: z.array(z.number()).min(1, { error: m['forms.is_required']({ name: m['company.methodologies']() }) }),
 });
 
 export const UpdateCompanySchema = CreateCompanySchema.extend({

@@ -51,7 +51,7 @@ async function onSubmit(event: FormSubmitEvent<CreateUser>) {
 
 <template>
   <ModalsBaseModal
-    :title="objectHasKeys(user) ? 'Edit' : m['personal_information.title']()"
+    :title="objectHasKeys(user) ? m['personal_information.title_edit']() : m['personal_information.title']()"
     icon="lucide:user"
     @close="emit('close', true)"
   >

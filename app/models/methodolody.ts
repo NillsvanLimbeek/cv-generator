@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { m } from '~/i18n/messages';
 
 export const MethodologySchema = z.object({
   id: z.number(),
@@ -6,7 +7,7 @@ export const MethodologySchema = z.object({
   updated_at: z.date(),
   type: z.literal('methodology').default('methodology'),
 
-  name: z.string({ error: 'Name is required' }),
+  name: z.string({ error: m['forms.is_required']({ name: m['methodolody.name'] }) }),
 });
 
 export const CreateMethodologySchema = MethodologySchema.omit({

@@ -22,8 +22,8 @@ const emit = defineEmits<{
   >
     <div v-if="!companies.length">
       <UEmpty
-        title="Nothing here..."
-        description="Click the add button to add companies to your resume"
+        :title="m['empty_cards.nothing_here']()"
+        :description="m['empty_cards.companies_card']()"
       />
     </div>
 

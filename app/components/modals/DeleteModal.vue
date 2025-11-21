@@ -50,9 +50,10 @@ function deleteAppData(item: T) {
 <template>
   <ModalsBaseModal
     icon="lucide:trash"
-    title="Delete"
+    :title="m['delete.title']({ name: item.name })"
   >
-    <p>Are you sure you want to delete {{ item.name }}</p>
+    <p>{{ m['delete.are_you_sure']({ name: item.name }) }}</p>
+    <p>{{ m['delete.permanent']() }}</p>
 
     <div class="flex gap-3 mt-5 w-full justify-end">
       <UButton

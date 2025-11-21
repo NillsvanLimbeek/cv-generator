@@ -42,7 +42,7 @@ function onSubmit(event: FormSubmitEvent<CreateTechnology>) {
 
 <template>
   <ModalsBaseModal
-    title="Add Technology"
+    :title="m['technology.title']()"
     icon="lucide:code"
     @close="emit('close', true)"
   >

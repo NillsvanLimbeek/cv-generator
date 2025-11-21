@@ -70,7 +70,7 @@ async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
 
 <template>
   <ModalsBaseModal
-    title="Add Company"
+    :title="m['company.title']()"
     icon="lucide:briefcase"
     @close="emit('close', true)"
   >

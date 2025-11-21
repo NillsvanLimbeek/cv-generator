@@ -1,7 +1,7 @@
 import * as z from 'zod';
+import { m } from '~/i18n/messages';
 import { TechnologySchema } from './technology';
 
-// TODO: translations
 export const UserSchema = z.object({
   id: z.number(),
   created_at: z.date(),
@@ -22,11 +22,11 @@ export const UserSchema = z.object({
 export const CreateUserSchema = z.object({
   type: z.literal('user').default('user'),
 
-  full_name: z.string({ error: 'Name is required' }),
-  email: z.email({ error: iss => iss.input === undefined ? 'Email is required' : 'Invalid email' }),
-  phone: z.string({ error: 'Phone is required' }),
-  location: z.string({ error: 'Location is required' }),
-  summary: z.string({ error: 'Personal summary is required' }),
+  full_name: z.string({ error: m['forms.is_required']({ name: m['user.full_name']() }) }),
+  email: z.email({ error: iss => iss.input === undefined ? m['forms.is_required']({ name: m['user.email']() }) : m['forms.invalid_email']() }),
+  phone: z.string({ error: m['forms.is_required']({ name: m['user.phone']() }) }),
+  location: z.string({ error: m['forms.is_required']({ name: m['user.location']() }) }),
+  summary: z.string({ error: m['forms.is_required']({ name: m['user.summary']() }) }),
   linked_in: z.string().optional().nullable(),
   github: z.string().optional().nullable(),
 
