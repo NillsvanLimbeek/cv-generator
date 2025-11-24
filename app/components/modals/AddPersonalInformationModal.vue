@@ -2,9 +2,10 @@
 import type { FormSubmitEvent } from '@nuxt/ui';
 import type { CreateUser } from '~/models/user';
 import { useQueryClient } from '@tanstack/vue-query';
-import { PERSONAL_INFORMATION_FIELDS } from '~/contstants/add-personal-info';
+import { USER_FIELDS } from '~/contstants/add-personal-info';
 import { m } from '~/i18n/messages';
 import { CreateUserSchema } from '~/models/user';
+import { getMethodologies } from '~/utils/api/methodolgy.fetcher';
 import { getTechnologies } from '~/utils/api/technologies.fetcher';
 import { addUser, getUser, updateUser } from '~/utils/api/users.fetcher';
 
@@ -16,6 +17,7 @@ const { mutate: add } = addUser();
 const { mutate: update } = updateUser();
 
 const { data: technologies } = getTechnologies();
+const { data: methodologies } = getMethodologies();
 
 const state = reactive<Partial<CreateUser>>({
   full_name: user.value?.full_name || undefined,
@@ -25,6 +27,7 @@ const state = reactive<Partial<CreateUser>>({
   summary: user.value?.summary || undefined,
   linked_in: user.value?.linked_in || undefined,
   github: user.value?.github || undefined,
+  position: user.value?.position || undefined,
   technologies: user.value?.technologies.map(technology => technology.id) || [],
 });
 
@@ -47,11 +50,21 @@ async function onSubmit(event: FormSubmitEvent<CreateUser>) {
     add(data, options);
   }
 }
+
+function getSelectItems(select: 'technologies' | 'methodologies') {
+  if (select === 'technologies') {
+    return technologies.value?.map(technology => ({ id: technology.id, label: technology.name }));
+  }
+
+  if (select === 'methodologies') {
+    return methodologies.value?.map(methodology => ({ id: methodology.id, label: methodology.name }));
+  }
+}
 </script>
 
 <template>
   <ModalsBaseModal
-    :title="objectHasKeys(user) ? m['personal_information.title_edit']() : m['personal_information.title']()"
+    :title="objectHasKeys(user) ? m['user.title_edit']() : m['user.title']()"
     icon="lucide:user"
     @close="emit('close', true)"
   >
@@ -62,7 +75,7 @@ async function onSubmit(event: FormSubmitEvent<CreateUser>) {
     >
       <div class="grid grid-cols-2 gap-5 mb-5">
         <UFormField
-          v-for="field in PERSONAL_INFORMATION_FIELDS"
+          v-for="field in USER_FIELDS"
           :key="field.name"
           :label="field.label"
           :name="field.name"
@@ -71,7 +84,7 @@ async function onSubmit(event: FormSubmitEvent<CreateUser>) {
           <div v-if="field.type === 'select'">
             <Select
               v-model="state[field.name]"
-              :items="technologies?.map(technology => ({ id: technology.id, label: technology.name })) || []"
+              :items="getSelectItems(field.name)"
             />
           </div>
 

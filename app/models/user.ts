@@ -13,6 +13,7 @@ export const UserSchema = z.object({
   phone: z.string(),
   location: z.string(),
   summary: z.string(),
+  position: z.string(),
   linked_in: z.string().optional().nullable(),
   github: z.string().optional().nullable(),
 
@@ -26,6 +27,7 @@ export const CreateUserSchema = z.object({
   email: z.email({ error: iss => iss.input === undefined ? m['forms.is_required']({ name: m['user.email']() }) : m['forms.invalid_email']() }),
   phone: z.string({ error: m['forms.is_required']({ name: m['user.phone']() }) }),
   location: z.string({ error: m['forms.is_required']({ name: m['user.location']() }) }),
+  position: z.string({ error: m['forms.is_required']({ name: m['user.position']() }) }),
   summary: z.string({ error: m['forms.is_required']({ name: m['user.summary']() }) }),
   linked_in: z.string().optional().nullable(),
   github: z.string().optional().nullable(),

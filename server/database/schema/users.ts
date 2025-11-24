@@ -13,6 +13,7 @@ export const users = sqliteTable('users', {
   phone: text('phone').notNull(),
   location: text('location').notNull(),
   summary: text('summary').notNull(),
+  position: text('position').notNull(),
   linked_in: text('linkedin'),
   github: text('github'),
 });

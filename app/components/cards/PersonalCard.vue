@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { User } from '~/models/user';
-import { PERSONAL_TRANSLATIONS } from '~/contstants/add-personal-info';
+import { USER_TRANSLATIONS } from '~/contstants/add-personal-info';
 import { m } from '~/i18n/messages';
 
 interface Props {
@@ -22,7 +22,7 @@ function transformUser(user: User): Record<string, any> {
       continue;
     }
 
-    const translatedKey = PERSONAL_TRANSLATIONS[key] || key;
+    const translatedKey = USER_TRANSLATIONS[key] || key;
 
     // save the summary so it goes last on the list
     if (key === 'summary') {

@@ -25,6 +25,7 @@ export default eventHandler(async (): Promise<User> => {
     email: user.email,
     location: user.location,
     phone: user.phone,
+    position: user.position,
     summary: user.summary,
     github: user.github,
     linked_in: user.linked_in,

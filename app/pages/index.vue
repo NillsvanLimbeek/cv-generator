@@ -40,7 +40,10 @@ const cards = CARDS_CONFIG.map((config) => {
     </aside>
 
     <main class="flex-1 h-full">
-      <ResumePreview :user />
+      <ResumePreview
+        :user
+        :companies
+      />
     </main>
   </div>
 </template>

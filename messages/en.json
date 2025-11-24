@@ -31,7 +31,9 @@
     "summary": "Summary",
     "linked_in": "LinkedIn",
     "github": "Github",
-    "technologies": "Technologies"
+    "technologies": "Technologies",
+    "methodologies": "Methodologies",
+    "position": "Position"
   },
   "company": {
     "title": "Add company",
@@ -67,5 +69,8 @@
     "submit": "Submit",
     "is_required": "{name} is required",
     "invalid_email": "Invalid email"
+  },
+  "preview": {
+    "years_of_experience": "Years experience"
   }
 }

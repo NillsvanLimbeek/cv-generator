@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { Company } from '~/models/company';
 import type { User } from '~/models/user';
 
 interface Props {
   user: User | undefined;
+  companies: Company[] | undefined;
 }
 
 defineProps<Props>();
@@ -16,7 +18,14 @@ defineProps<Props>();
     />
   </div>
 
-  <PreviewPage>
-    <pre class="text-black">{{ JSON.stringify(user, null, 2) }}</pre>
+  <PreviewPage
+    v-else
+    class="bg-[url(/cover-image.jpg)] bg-cover relative"
+  >
+    <PreviewYearsOfExperience :companies />
+    <PreviewNameAndTitle
+      :full-name="user.full_name"
+      :title="user.position"
+    />
   </PreviewPage>
 </template>
