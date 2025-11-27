@@ -62,7 +62,8 @@
     "description": "Description"
   },
   "certification": {
-    "title": "Add certification"
+    "title": "Add certification",
+    "name": "Name"
   },
   "delete": {
     "title": "Delete {name}",

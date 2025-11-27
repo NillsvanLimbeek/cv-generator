@@ -1,3 +1,4 @@
+import type { Certification, CreateCertification } from '~/models/certification';
 import type { Company, CreateCompany } from '~/models/company';
 import type { CreateEducation, Education } from '~/models/education';
 import type { CreateMethodology, Methodology } from '~/models/methodolody';
@@ -10,6 +11,7 @@ export interface ApiPostRequest {
   '/technologies': CreateTechnology;
   '/methodologies': CreateMethodology;
   '/education': CreateEducation;
+  '/certifications': CreateCertification;
 }
 
 export interface ApiPostResponse {
@@ -18,4 +20,5 @@ export interface ApiPostResponse {
   '/technologies': Technology;
   '/methodologies': Methodology;
   '/education': Education;
+  '/certifications': Certification;
 }

@@ -1,3 +1,4 @@
+import type { Certification, UpdateCertification } from '~/models/certification';
 import type { Company, UpdateCompany } from '~/models/company';
 import type { Education, UpdateEducation } from '~/models/education';
 import type { Methodology, UpdateMethodology } from '~/models/methodolody';
@@ -10,6 +11,7 @@ export interface ApiPutRequest {
   '/technologies': UpdateTechnology;
   '/methodologies': UpdateMethodology;
   '/education': UpdateEducation;
+  '/certifications': UpdateCertification;
 }
 
 export interface ApiPutResponse {
@@ -18,4 +20,5 @@ export interface ApiPutResponse {
   '/technologies': Technology;
   '/methodologies': Methodology;
   '/education': Education;
+  '/certifications': Certification;
 }

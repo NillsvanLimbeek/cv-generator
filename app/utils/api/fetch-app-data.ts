@@ -1,3 +1,4 @@
+import { getCertifications } from './certifications.fetcher';
 import { getCompanies } from './companies.fetcher';
 import { getEducation } from './education.fetcher';
 import { getMethodologies } from './methodolgy.fetcher';
@@ -10,6 +11,7 @@ export function fetchAppData() {
   const { data: technologies, suspense: technologiesSuspense } = getTechnologies();
   const { data: methodologies, suspense: methodolgiesSuspense } = getMethodologies();
   const { data: education, suspense: educationSuspense } = getEducation();
+  const { data: certifications, suspense: certificationSuspense } = getCertifications();
 
   async function suspenseAll() {
     return await Promise.all([
@@ -18,6 +20,7 @@ export function fetchAppData() {
       technologiesSuspense(),
       methodolgiesSuspense(),
       educationSuspense(),
+      certificationSuspense(),
     ]);
   }
 
@@ -27,6 +30,7 @@ export function fetchAppData() {
     technologies,
     methodologies,
     education,
+    certifications,
     suspense: suspenseAll,
   };
 }

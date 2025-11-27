@@ -1,8 +1,9 @@
 <script setup lang="ts"
-  generic="T extends {id: string; type: 'technology'|'methodology'|'company'|'education'; name: string}"
+  generic="T extends {id: string; type: 'technology'|'methodology'|'company'|'education'|'certification'; name: string}"
 >
 import { useQueryClient } from '@tanstack/vue-query';
 import { m } from '~/i18n/messages';
+import { removeCertification } from '~/utils/api/certifications.fetcher';
 import { removeCompany } from '~/utils/api/companies.fetcher';
 import { removeEducation } from '~/utils/api/education.fetcher';
 import { removeMethodology } from '~/utils/api/methodolgy.fetcher';
@@ -20,6 +21,7 @@ const { mutate: technology } = removeTechnology();
 const { mutate: methodology } = removeMethodology();
 const { mutate: company } = removeCompany();
 const { mutate: education } = removeEducation();
+const { mutate: certification } = removeCertification();
 
 function deleteAppData(item: T) {
   if (item.type === 'technology') {
@@ -53,6 +55,15 @@ function deleteAppData(item: T) {
     education(item.id, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['education'] });
+        emit('close', true);
+      },
+    });
+  }
+
+  if (item.type === 'certification') {
+    certification(item.id, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['certifications'] });
         emit('close', true);
       },
     });

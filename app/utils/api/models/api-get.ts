@@ -1,3 +1,4 @@
+import type { Certification } from '~/models/certification';
 import type { Company } from '~/models/company';
 import type { Education } from '~/models/education';
 import type { Methodology } from '~/models/methodolody';
@@ -10,4 +11,5 @@ export interface ApiGetResponse {
   '/technologies': Technology[];
   '/methodologies': Methodology[];
   '/education': Education[];
+  '/certifications': Certification[];
 }
