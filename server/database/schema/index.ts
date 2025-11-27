@@ -1,4 +1,5 @@
 import * as companies from './companies';
+import * as education from './education';
 import * as methodologies from './methodologies';
 import * as technologies from './technologies';
 import * as users from './users';
@@ -8,4 +9,5 @@ export const schema = {
   ...technologies,
   ...methodologies,
   ...users,
+  ...education,
 };

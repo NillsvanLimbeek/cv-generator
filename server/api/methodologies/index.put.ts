@@ -4,7 +4,7 @@ export default eventHandler(async (event) => {
   if (!data.id) {
     throw createError({
       statusCode: 400,
-      message: 'missing id for technology to update',
+      message: 'missing id for methodology to update',
     });
   }
 

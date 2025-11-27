@@ -64,9 +64,9 @@ function transformUser(user: User): Record<string, any> {
         v-for="[key, value] in Object.entries(transformUser(user))"
         :key="key"
         class="mb-2"
-        :class="{ 'col-span-2': key === 'summary' }"
+        :class="{ 'col-span-2': key === 'Summary' }"
       >
-        <p class="text-xs font-medium uppercase tracking-wide">
+        <p class="text-xs font-bold uppercase tracking-wide">
           {{ key }}
         </p>
         <p class="text-sm ">

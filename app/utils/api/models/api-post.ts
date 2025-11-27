@@ -1,4 +1,5 @@
 import type { Company, CreateCompany } from '~/models/company';
+import type { CreateEducation, Education } from '~/models/education';
 import type { CreateMethodology, Methodology } from '~/models/methodolody';
 import type { CreateTechnology, Technology } from '~/models/technology';
 import type { CreateUser, User } from '~/models/user';
@@ -8,6 +9,7 @@ export interface ApiPostRequest {
   '/companies': CreateCompany;
   '/technologies': CreateTechnology;
   '/methodologies': CreateMethodology;
+  '/education': CreateEducation;
 }
 
 export interface ApiPostResponse {
@@ -15,4 +17,5 @@ export interface ApiPostResponse {
   '/companies': Company;
   '/technologies': Technology;
   '/methodologies': Methodology;
+  '/education': Education;
 }

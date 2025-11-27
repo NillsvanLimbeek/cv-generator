@@ -1,0 +1,1 @@
+ALTER TABLE `education` ADD `school_name` text NOT NULL;

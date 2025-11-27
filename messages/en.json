@@ -19,7 +19,7 @@
     "technologies_card": "Click the add button to add technologies",
     "methodologies_card": "Click the add button to add methodologies",
     "certifications_card": "Click the add button to add certifications",
-    "education_card": "Click the add buttin to add your education"
+    "education_card": "Click the add button to add your education"
   },
   "user": {
     "title": "Add personal information",
@@ -54,7 +54,12 @@
     "name": "Name"
   },
   "education": {
-    "title": "Add education"
+    "title": "Add education",
+    "name": "Name",
+    "school_name": "School name",
+    "start_date": "Start date",
+    "end_date": "End date",
+    "description": "Description"
   },
   "certification": {
     "title": "Add certification"

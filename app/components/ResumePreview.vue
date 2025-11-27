@@ -27,5 +27,6 @@ defineProps<Props>();
       :full-name="user.full_name"
       :title="user.position"
     />
+    <PreviewSummary :user />
   </PreviewPage>
 </template>
