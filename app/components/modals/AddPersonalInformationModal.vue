@@ -79,6 +79,7 @@ function getSelectItems(select: 'technologies' | 'methodologies') {
           :key="field.name"
           :label="field.label"
           :name="field.name"
+          :required="field.required"
           :class="{ 'col-span-2': field.fullWidth }"
         >
           <div v-if="field.type === 'select'">

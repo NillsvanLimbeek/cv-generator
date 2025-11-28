@@ -85,6 +85,7 @@ async function onSubmit(event: FormSubmitEvent<CreateCompany>) {
           :key="field.name"
           :label="field.label"
           :name="field.name"
+          :required="field.required"
           :class="{ 'col-span-2': field.fullWidth }"
         >
           <div v-if="field.type === 'date'">

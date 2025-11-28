@@ -56,6 +56,7 @@ function onSubmit(event: FormSubmitEvent<CreateMethodology>) {
         :key="field.name"
         :label="field.label"
         :name="field.name"
+        :required="field.required"
       >
         <UInput
           v-model="state[field.name]"
