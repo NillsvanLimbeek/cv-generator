@@ -2,7 +2,11 @@ import type { NavigationMenuItem } from '@nuxt/ui';
 
 export const LINKS: NavigationMenuItem[] = [
   {
-    label: 'About',
-    to: '/about',
+    label: 'Sign In',
+    to: '/signin',
+  },
+  {
+    label: 'Sign Up',
+    to: '/signup',
   },
 ];

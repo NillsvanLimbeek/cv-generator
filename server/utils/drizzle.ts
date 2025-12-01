@@ -1,5 +1,5 @@
+import { hubDatabase } from '#imports';
 import { drizzle } from 'drizzle-orm/d1';
-
 import { schema } from '../database/schema/index';
 
 export { and, eq, or, sql } from 'drizzle-orm';

@@ -85,6 +85,13 @@
       "when": 1764236404304,
       "tag": "0011_previous_lord_hawal",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1764253739324,
+      "tag": "0012_fair_jazinda",
+      "breakpoints": true
     }
   ]
 }

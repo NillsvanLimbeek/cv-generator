@@ -78,5 +78,13 @@
   },
   "preview": {
     "years_of_experience": "Years experience"
+  },
+  "auth": {
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "sign_up_title": "Sign Up",
+    "sign_in_title": "Sign In",
+    "enter_your": "Enter your {field}"
   }
 }
