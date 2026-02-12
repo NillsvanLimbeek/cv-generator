@@ -19,6 +19,10 @@ export default defineNuxtConfig({
   hub: {
     database: true,
   },
+  runtimeConfig: {
+    googleClientId: '',
+    googleClientSecret: '',
+  },
   vite: {
     plugins: [
       tailwindcss(),

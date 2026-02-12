@@ -2,7 +2,15 @@
 import { CARDS_CONFIG } from '~/contstants/cards-config';
 import { fetchAppData } from '~/utils/api/fetch-app-data';
 
-const { user, companies, technologies, methodologies, education, certifications, suspense } = fetchAppData();
+const {
+  user,
+  companies,
+  technologies,
+  methodologies,
+  education,
+  certifications,
+  suspense,
+} = fetchAppData();
 
 onServerPrefetch(async () => {
   await suspense();
